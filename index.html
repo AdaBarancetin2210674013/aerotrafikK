@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AeroTrafik bitirme projesi için hazırlanmış proje tanıtım sitesi. Drone görüntülerinden gerçek zamanlı trafik analizi, araç takibi, yol segmentasyonu ve yoğunluk hesaplama altyapısı." />
+  <meta name="theme-color" content="#07111d" />
+  <title>AeroTrafik | Proje Tanıtım Sitesi</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-glow glow-1"></div>
+  <div class="page-glow glow-2"></div>
+  <div class="page-glow glow-3"></div>
+
+  <div class="drone-cursor" id="droneCursor" aria-hidden="true">
+    <svg viewBox="0 0 120 120" role="presentation">
+      <circle cx="60" cy="60" r="55" class="drone-ring" />
+      <circle cx="60" cy="60" r="30" class="drone-ring-inner" />
+      <line x1="28" y1="60" x2="92" y2="60" class="drone-arm" />
+      <line x1="60" y1="28" x2="60" y2="92" class="drone-arm" />
+      <rect x="40" y="47" width="40" height="26" rx="8" class="drone-body" />
+      <circle cx="24" cy="38" r="10" class="drone-prop" />
+      <circle cx="96" cy="38" r="10" class="drone-prop" />
+      <circle cx="24" cy="82" r="10" class="drone-prop" />
+      <circle cx="96" cy="82" r="10" class="drone-prop" />
+    </svg>
+  </div>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Kapat">×</button>
+    <div class="lightbox-inner">
+      <img id="lightboxImage" src="" alt="" />
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a class="brand" href="#top" aria-label="AeroTrafik ana sayfa">
+        <span class="brand-mark">AT</span>
+        <span class="brand-text">
+          <strong>AeroTrafik</strong>
+          <small>Bitirme Projesi Tanıtımı</small>
+        </span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Menüyü aç">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="siteNav">
+        <a href="#proje">Proje</a>
+        <a href="#sistem">Sistem</a>
+        <a href="#surec">Süreç</a>
+        <a href="#demo">Demo</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#ekip">Ekip</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow">Bitirme Projesi • AeroTrafik</div>
+          <h1>Hava görüntülerinden <span>gerçek zamanlı trafik analizi</span> üreten bütünleşik izleme sistemi</h1>
+          <p class="lead">
+            AeroTrafik; drone görüntüleri, video kaynakları ve simülasyon tabanlı akışlar üzerinden araç tespiti, araç takibi,
+            yol segmentasyonu ve yoğunluk analizi yapabilen modüler bir karar destek altyapısı olarak tasarlandı.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#demo">Demoyu İzle</a>
+            <a class="button button-secondary" href="#sistem">Sistemi İncele</a>
+          </div>
+
+          <div class="hero-mini-grid">
+            <article class="mini-card glass-card">
+              <small>Çekirdek Bileşen</small>
+              <strong>YOLO11 + DeepSort</strong>
+              <p>Algılama ve takip altyapısı tek akışta çalışır.</p>
+            </article>
+            <article class="mini-card glass-card">
+              <small>Özgün Katkı</small>
+              <strong>P-ADM</strong>
+              <p>Perspektif etkisini yorumlayan yoğunluk yaklaşımı.</p>
+            </article>
+          </div>
+
+          <div class="team-inline">
+            <span>Proje Ekibi</span>
+            <strong>Ada Baran Çetin</strong>
+            <strong>Elanur Akçer</strong>
+            <strong>Enes Şavata</strong>
+          </div>
+        </div>
+
+        <div class="hero-media reveal reveal-delay-1">
+          <div class="video-shell glass-card">
+            <div class="panel-top">
+              <span class="panel-dot"></span>
+              <span class="panel-dot"></span>
+              <span class="panel-dot"></span>
+              <p>AeroTrafik Demo Paneli</p>
+            </div>
+            <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/aerotrafik_demo_poster.jpg">
+              <source src="assets/aerotrafik_demo.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip section">
+      <div class="container stats-grid reveal">
+        <article class="stat-card glass-card">
+          <small>Veri Girişi</small>
+          <strong>Drone / Video / Stream / Simülasyon</strong>
+          <p>Birden fazla görüntü kaynağıyla çalışabilecek esnek başlangıç yapısı.</p>
+        </article>
+        <article class="stat-card glass-card">
+          <small>Analitik Çekirdek</small>
+          <strong>Nesne tespiti + takip + yol ayrıştırma</strong>
+          <p>Tek başına tespit yapan bir model yerine uçtan uca analiz hattı.</p>
+        </article>
+        <article class="stat-card glass-card">
+          <small>Sunum Katmanı</small>
+          <strong>Canlı kontrol paneli</strong>
+          <p>FPS, anlık tespit, toplam takip, yoğunluk değerleri ve yol üstü araç sayısı.</p>
+        </article>
+        <article class="stat-card glass-card">
+          <small>Gelecek Potansiyeli</small>
+          <strong>Trafikten daha geniş kullanım alanları</strong>
+          <p>Güvenlik, afet yönetimi ve merkezi drone altyapısına açılabilecek modüler temel.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="proje">
+      <div class="container section-head reveal">
+        <div>
+          <span class="eyebrow">Projenin Özeti</span>
+          <h2>AeroTrafik tam olarak ne yapıyor?</h2>
+        </div>
+        <p>
+          Bu çalışma yalnızca araçları kutu içine alan bir model sunmuyor. Görüntü alan, veriyi işleyen, araçları tespit eden,
+          takip kimliği atanmasını sağlayan, yol alanını ayıran ve yoğunluğu kullanıcıya anlamlı biçimde gösteren bir sistem öneriyor.
+        </p>
+      </div>
+
+      <div class="container overview-grid">
+        <article class="overview-card glass-card reveal">
+          <div class="overview-number">01</div>
+          <h3>Temel Amaç</h3>
+          <p>Hava görüntülerinden alınan sahnelerde yol üzerindeki araç yoğunluğunu gerçek zamanlı ve ölçülebilir biçimde değerlendirmek.</p>
+        </article>
+        <article class="overview-card glass-card reveal reveal-delay-1">
+          <div class="overview-number">02</div>
+          <h3>Sistem Yaklaşımı</h3>
+          <p>Nesne tespiti, nesne takibi, yol segmentasyonu ve yoğunluk analizi tek işlem hattı olarak birlikte ele alınıyor.</p>
+        </article>
+        <article class="overview-card glass-card reveal reveal-delay-2">
+          <div class="overview-number">03</div>
+          <h3>Neden Değerli?</h3>
+          <p>Klasik gözlem yerine daha tutarlı, görsel olarak doğrulanabilir ve sayısal karşılığı olan bir değerlendirme sunuyor.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="sistem">
+      <div class="container section-head reveal">
+        <div>
+          <span class="eyebrow">Sistem Mimarisi</span>
+          <h2>Görüntü akışından karar desteğine uzanan teknik yapı</h2>
+        </div>
+        <p>
+          Sistem, veri girişinden yoğunluk hesabına kadar birbiriyle ilişkili adımlardan oluşuyor. Algılama, takip ve yol bilgisi aynı çatı altında işleniyor.
+        </p>
+      </div>
+
+      <div class="container system-grid">
+        <article class="system-copy glass-card reveal">
+          <h3>İşleme hattı</h3>
+          <ul class="check-list">
+            <li>Görüntü kaynağından veri alımı</li>
+            <li>YOLO11 ile araçların tespiti</li>
+            <li>DeepSort ile takip kimliği üretimi</li>
+            <li>Yol segmentasyonu ile analiz alanının filtrelenmesi</li>
+            <li>Classical density ve P-ADM hesaplarının birlikte değerlendirilmesi</li>
+            <li>Sonuçların kullanıcı arayüzüne canlı aktarılması</li>
+          </ul>
+
+          <div class="info-row">
+            <div>
+              <small>Canlı Arayüz</small>
+              <strong>Kontrol paneli mantığı</strong>
+            </div>
+            <div>
+              <small>İşletim Esnekliği</small>
+              <strong>GPU / CPU seçimi</strong>
+            </div>
+          </div>
+        </article>
+
+        <figure class="visual-card glass-card reveal reveal-delay-1">
+          <img src="assets/diagram-workflow.svg" alt="AeroTrafik işleme akışı diyagramı" loading="lazy" />
+          <figcaption>Görüntü akışı, algılama, takip, yol ayrıştırma ve yoğunluk değerlendirme akışı.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="surec">
+      <div class="container section-head reveal">
+        <div>
+          <span class="eyebrow">Geliştirme Süreci</span>
+          <h2>Projeyi bugünkü noktaya taşıyan ana adımlar</h2>
+        </div>
+        <p>
+          Çalışma model eğitimiyle başlayıp, canlı analiz arayüzü, takip altyapısı, yoğunluk metriği geliştirme ve simülasyon ortamında çalışan prototip aşamasına kadar ilerledi.
+        </p>
+      </div>
+
+      <div class="container timeline-grid">
+        <article class="timeline-card glass-card reveal">
+          <span class="timeline-tag">Aşama 1</span>
+          <h3>Hava görüntüsüne uygun algılama mantığı</h3>
+          <p>Drone bakış açısından görülen araçları daha iyi yorumlayabilmek için veri mantığı ve eğitim yaklaşımı bu ihtiyaca göre şekillendirildi.</p>
+        </article>
+        <article class="timeline-card glass-card reveal reveal-delay-1">
+          <span class="timeline-tag">Aşama 2</span>
+          <h3>Canlı analiz arayüzü</h3>
+          <p>Sistem yalnızca deneysel kod olarak bırakılmadı; kullanıcı tarafından çalıştırılabilen bir kontrol paneli tasarlandı.</p>
+        </article>
+        <article class="timeline-card glass-card reveal reveal-delay-2">
+          <span class="timeline-tag">Aşama 3</span>
+          <h3>Takip ve yol analizi entegrasyonu</h3>
+          <p>Takip kimlikleri ve yol maskesi sayesinde analiz, sahnedeki tüm nesneler yerine trafikle ilişkili yapıya odaklandı.</p>
+        </article>
+        <article class="timeline-card glass-card reveal">
+          <span class="timeline-tag">Aşama 4</span>
+          <h3>P-ADM katkısı</h3>
+          <p>Yoğunluk değerlendirmesinde perspektif etkisini dikkate alan yöntemsel katkı projeyi daha güçlü hale getirdi.</p>
+        </article>
+        <article class="timeline-card glass-card reveal reveal-delay-1">
+          <span class="timeline-tag">Aşama 5</span>
+          <h3>Gerçek drone ile entegrasyon denemesi</h3>
+          <p>Gerçek saha bağlantısı hedeflendi; kısıtlar nedeniyle tam seviyede test edilemese de saha niyeti açık biçimde ortaya kondu.</p>
+        </article>
+        <article class="timeline-card glass-card reveal reveal-delay-2">
+          <span class="timeline-tag">Aşama 6</span>
+          <h3>Gazebo simülasyon prototipi</h3>
+          <p>Gerçek bağlantı sınırlanınca süreç durdurulmadı; simülasyon tabanlı test ortamı ile proje çalıştırılabilir prototipe dönüştürüldü.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section metric-section">
+      <div class="container metric-grid">
+        <div class="metric-copy reveal">
+          <span class="eyebrow">Teknik Katkı</span>
+          <h2>P-ADM yaklaşımı projeye ne katıyor?</h2>
+          <p>
+            Klasik yoğunluk hesabında yalnızca nesne kutularının kapladığı alan dikkate alınır. AeroTrafik yaklaşımında ise araçların görüntü içerisindeki konumları da yorumlanır.
+          </p>
+          <p>
+            Böylece kameraya daha yakın ve sahne üzerinde daha baskın görülen araçlar ile uzak bölgede kalan araçlar aynı şekilde ele alınmaz. Bu bakış açısı, yöntemi daha anlamlı hale getirir.
+          </p>
+        </div>
+
+        <figure class="visual-card glass-card reveal reveal-delay-1">
+          <img src="assets/diagram-metric.svg" alt="P-ADM ve klasik yoğunluk yaklaşımı karşılaştırması" loading="lazy" />
+          <figcaption>Klasik yoğunluk yaklaşımı ile perspektif ağırlıklı yoğunluk mantığının görsel özeti.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="demo">
+      <div class="container section-head reveal">
+        <div>
+          <span class="eyebrow">Demo Alanı</span>
+          <h2>Projeyi anlatan hareketli tanıtım bölümü</h2>
+        </div>
+        <p>
+          Aşağıdaki video, proje standında ekranda açık bırakılabilecek şekilde hazırlanmış döngüsel bir görsel anlatım sunar. Trafik akışı, araç takibi ve canlı metrik mantığı tek sahnede gösterilir.
+        </p>
+      </div>
+
+      <div class="container demo-grid">
+        <div class="demo-video-wrap glass-card reveal">
+          <video class="demo-video" controls autoplay muted loop playsinline preload="metadata" poster="assets/aerotrafik_demo_poster.jpg">
+            <source src="assets/aerotrafik_demo.mp4" type="video/mp4" />
+          </video>
+        </div>
+
+        <aside class="demo-side reveal reveal-delay-1">
+          <article class="demo-card glass-card">
+            <h3>Videoda görülen katmanlar</h3>
+            <ul class="check-list compact">
+              <li>Drone merkezli bakış</li>
+              <li>Yol üzerindeki hareket akışı</li>
+              <li>Takip kutuları ve track ID etiketleri</li>
+              <li>Anlık tespit ve yoğunluk göstergeleri</li>
+            </ul>
+          </article>
+          <article class="demo-card glass-card">
+            <h3>Stand için uygun kullanım</h3>
+            <p>Video sessiz, döngüsel ve otomatik başlatmalı şekilde yerleştirildi. Sayfa açıldığında doğrudan oynar ve ziyaretçilere projeyi hızlıca anlatır.</p>
+          </article>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="galeri">
+      <div class="container section-head reveal">
+        <div>
+          <span class="eyebrow">Görsel İçerikler</span>
+          <h2>Proje anlatımını destekleyen medya alanı</h2>
+        </div>
+        <p>
+          Bu bölümde ekip fotoğrafı ve proje akışını görselleştiren ek çizimler bir araya getirildi. Kartlara tıklayarak büyük görünüm açılabilir.
+        </p>
+      </div>
+
+      <div class="container gallery-grid">
+        <button class="gallery-card glass-card reveal" data-lightbox="assets/team-photo-full.webp" data-caption="Proje ekibi - Harita Mühendisliği Bölümü önünde çekilen ekip fotoğrafı">
+          <img src="assets/team-photo-focus.webp" alt="Proje ekibi fotoğrafı" loading="lazy" />
+          <span>Ekip Fotoğrafı</span>
+        </button>
+        <button class="gallery-card glass-card reveal reveal-delay-1" data-lightbox="assets/diagram-workflow.svg" data-caption="AeroTrafik işleme hattını özetleyen görsel akış diyagramı">
+          <img src="assets/diagram-workflow.svg" alt="İşleme akışı diyagramı" loading="lazy" />
+          <span>İşleme Akışı</span>
+        </button>
+        <button class="gallery-card glass-card reveal reveal-delay-2" data-lightbox="assets/diagram-metric.svg" data-caption="P-ADM yaklaşımının klasik yoğunluk hesabıyla görsel karşılaştırması">
+          <img src="assets/diagram-metric.svg" alt="P-ADM görseli" loading="lazy" />
+          <span>P-ADM Görselleştirmesi</span>
+        </button>
+        <button class="gallery-card glass-card reveal" data-lightbox="assets/diagram-future.svg" data-caption="Mevcut trafik modülünün ileride genişleyebileceği kullanım alanları">
+          <img src="assets/diagram-future.svg" alt="Gelecek kullanım alanları diyagramı" loading="lazy" />
+          <span>Gelecek Kullanım Alanları</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="ekip">
+      <div class="container section-head reveal">
+        <div>
+          <span class="eyebrow">Ekip</span>
+          <h2>Projeyi geliştiren ekip</h2>
+        </div>
+        <p>
+          AeroTrafik, farklı teknik katmanların tek bir proje çatısında bir araya getirildiği ekip çalışması olarak tasarlandı.
+        </p>
+      </div>
+
+      <div class="container team-layout">
+        <figure class="team-photo-card glass-card reveal">
+          <img src="assets/team-photo-full.webp" alt="Ada Baran Çetin, Elanur Akçer ve Enes Şavata ekip fotoğrafı" loading="lazy" />
+          <figcaption>Harita Mühendisliği Bölümü önünde proje ekibi.</figcaption>
+        </figure>
+
+        <div class="team-members">
+          <article class="member-card glass-card reveal reveal-delay-1">
+            <div class="member-initial">A</div>
+            <h3>Ada Baran Çetin</h3>
+            <p>Proje Ekibi</p>
+          </article>
+          <article class="member-card glass-card reveal reveal-delay-2">
+            <div class="member-initial">E</div>
+            <h3>Elanur Akçer</h3>
+            <p>Proje Ekibi</p>
+          </article>
+          <article class="member-card glass-card reveal reveal-delay-3">
+            <div class="member-initial">E</div>
+            <h3>Enes Şavata</h3>
+            <p>Proje Ekibi</p>
+          </article>
+          <article class="member-card member-note glass-card reveal">
+            <h3>Not</h3>
+            <p>Site, proje standında ziyaretçilerin sistemi hızlıca anlaması ve daha aşağı indikçe detayları görmesi için tek sayfalı, akıcı ve görsel ağırlıklı biçimde kurgulandı.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section future-section">
+      <div class="container future-grid">
+        <div class="future-copy reveal">
+          <span class="eyebrow">İleriye Dönük Çerçeve</span>
+          <h2>Bu yapı yalnızca bugünün trafik modülü olarak düşünülmedi</h2>
+          <p>
+            Projenin temel mimarisi; kamu güvenliği, afet yönetimi, kritik altyapı izleme ve merkezi drone yönetim sistemlerine açılabilecek şekilde modüler bir altyapı anlayışı taşıyor.
+          </p>
+          <p>
+            Bu yönüyle AeroTrafik, tamamlanmış son ürün olmaktan çok daha büyük bir sistemin çalışan ilk somut adımı olarak değerlendirilebilir.
+          </p>
+        </div>
+        <figure class="visual-card glass-card reveal reveal-delay-1">
+          <img src="assets/diagram-future.svg" alt="AeroTrafik gelecekteki kullanım alanları" loading="lazy" />
+          <figcaption>Trafik analizinden daha geniş senaryolara açılabilecek modüler yapı.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>AeroTrafik</strong>
+        <p>Drone görüntülerinden ve benzeri hava platformlarından elde edilen akışlarla gerçek zamanlı trafik analizi üretmeyi amaçlayan bitirme projesi.</p>
+      </div>
+      <div>
+        <span>Hazırlayanlar</span>
+        <p>Ada Baran Çetin<br />Elanur Akçer<br />Enes Şavata</p>
+      </div>
+      <div>
+        <span>Sunum Notu</span>
+        <p>Bu site, proje raporundaki teknik içerikler temel alınarak stand kullanımı için düzenlenmiş görsel tanıtım arayüzüdür.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<svg width="1200" height="720" viewBox="0 0 1200 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="720" rx="32" fill="#08121F"/>
+  <circle cx="600" cy="360" r="108" fill="#65C7FF" fill-opacity="0.12" stroke="#65C7FF" stroke-opacity="0.6" stroke-width="2"/>
+  <rect x="500" y="316" width="200" height="88" rx="24" fill="white" fill-opacity="0.07" stroke="white" stroke-opacity="0.12"/>
+  <text x="545" y="350" fill="#EEF6FF" font-family="Segoe UI, Arial, sans-serif" font-size="18">AeroTrafik</text>
+  <text x="532" y="380" fill="#EEF6FF" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700">Çekirdek Altyapı</text>
+  <g>
+    <rect x="116" y="108" width="268" height="132" rx="24" fill="white" fill-opacity="0.06" stroke="white" stroke-opacity="0.12"/>
+    <text x="148" y="158" fill="#EEF6FF" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700">Kamu Güvenliği</text>
+    <text x="148" y="196" fill="#BFD0E8" font-family="Segoe UI, Arial, sans-serif" font-size="18">Periyodik devriye, hareket</text>
+    <text x="148" y="222" fill="#BFD0E8" font-family="Segoe UI, Arial, sans-serif" font-size="18">analizi ve erken uyarı.</text>
+    <path d="M384 174C460 174 480 208 536 308" stroke="#8ABAE8" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g>
+    <rect x="812" y="108" width="272" height="132" rx="24" fill="white" fill-opacity="0.06" stroke="white" stroke-opacity="0.12"/>
+    <text x="844" y="158" fill="#EEF6FF" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700">Afet Yönetimi</text>
+    <text x="844" y="196" fill="#BFD0E8" font-family="Segoe UI, Arial, sans-serif" font-size="18">Açık-kapalı yol, engel ve</text>
+    <text x="844" y="222" fill="#BFD0E8" font-family="Segoe UI, Arial, sans-serif" font-size="18">saha hasar analizi.</text>
+    <path d="M812 174C736 174 720 208 666 308" stroke="#8ABAE8" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g>
+    <rect x="92" y="486" width="300" height="132" rx="24" fill="white" fill-opacity="0.06" stroke="white" stroke-opacity="0.12"/>
+    <text x="124" y="536" fill="#EEF6FF" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700">Kritik Altyapı İzleme</text>
+    <text x="124" y="574" fill="#BFD0E8" font-family="Segoe UI, Arial, sans-serif" font-size="18">Tesis, ulaşım hattı ve stratejik</text>
+    <text x="124" y="600" fill="#BFD0E8" font-family="Segoe UI, Arial, sans-serif" font-size="18">bölge gözetimi.</text>
+    <path d="M392 552C460 552 486 520 548 412" stroke="#8ABAE8" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g>
+    <rect x="792" y="486" width="318" height="132" rx="24" fill="white" fill-opacity="0.06" stroke="white" stroke-opacity="0.12"/>
+    <text x="824" y="536" fill="#EEF6FF" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700">Merkezi Drone Yönetimi</text>
+    <text x="824" y="574" fill="#BFD0E8" font-family="Segoe UI, Arial, sans-serif" font-size="18">Görev dağıtımı, görüntü aktarımı</text>
+    <text x="824" y="600" fill="#BFD0E8" font-family="Segoe UI, Arial, sans-serif" font-size="18">ve çoklu platform koordinasyonu.</text>
+    <path d="M792 552C724 552 708 522 652 412" stroke="#8ABAE8" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <text x="74" y="84" fill="#EEF6FF" font-family="Segoe UI, Arial, sans-serif" font-size="42" font-weight="700">Gelecekte genişleyebilecek kullanım alanları</text>
+  <text x="74" y="122" fill="#BFD0E8" font-family="Segoe UI, Arial, sans-serif" font-size="20">Mevcut trafik modülü, daha geniş görevler için temel oluşturabilecek modüler bir çekirdek olarak kurgulandı.</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg width="1200" height="720" viewBox="0 0 1200 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="720" rx="32" fill="#0B1626"/>
+  <text x="74" y="92" fill="#EEF6FF" font-family="Segoe UI, Arial, sans-serif" font-size="42" font-weight="700">P-ADM ve klasik yoğunluk yaklaşımı</text>
+  <text x="74" y="128" fill="#BFD0E8" font-family="Segoe UI, Arial, sans-serif" font-size="20">Perspektif farkını dikkate alan yapı ile yalnızca kutu alanına dayalı yaklaşımın karşılaştırması</text>
+  <polygon points="170,610 430,210 770,210 1020,610" fill="#1A2536"/>
+  <line x1="430" y1="210" x2="170" y2="610" stroke="#9FC7EA" stroke-opacity="0.35" stroke-width="2"/>
+  <line x1="770" y1="210" x2="1020" y2="610" stroke="#9FC7EA" stroke-opacity="0.35" stroke-width="2"/>
+  <line x1="600" y1="210" x2="600" y2="610" stroke="#DDEBFF" stroke-opacity="0.2" stroke-dasharray="8 10" stroke-width="2"/>
+  <rect x="550" y="300" width="36" height="24" rx="8" fill="#65C7FF"/>
+  <rect x="565" y="502" width="62" height="40" rx="12" fill="#65C7FF"/>
+  <rect x="730" y="378" width="48" height="30" rx="10" fill="#7B8CFF"/>
+  <rect x="420" y="430" width="56" height="34" rx="10" fill="#5FF4D4"/>
+  <rect x="160" y="196" width="270" height="144" rx="24" fill="white" fill-opacity="0.06" stroke="white" stroke-opacity="0.12"/>
+  <text x="192" y="244" fill="#EEF6FF" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700">Classical Density</text>
+  <text x="192" y="286" fill="#BFD0E8" font-family="Segoe UI, Arial, sans-serif" font-size="18">Nesnelerin kapladığı alan</text>
+  <text x="192" y="314" fill="#BFD0E8" font-family="Segoe UI, Arial, sans-serif" font-size="18">esas alınır.</text>
+  <rect x="770" y="178" width="270" height="170" rx="24" fill="white" fill-opacity="0.06" stroke="white" stroke-opacity="0.12"/>
+  <text x="802" y="226" fill="#EEF6FF" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700">P-ADM</text>
+  <text x="802" y="268" fill="#BFD0E8" font-family="Segoe UI, Arial, sans-serif" font-size="18">Araçların sahne içindeki</text>
+  <text x="802" y="296" fill="#BFD0E8" font-family="Segoe UI, Arial, sans-serif" font-size="18">konumsal etkisi de ağırlığa</text>
+  <text x="802" y="324" fill="#BFD0E8" font-family="Segoe UI, Arial, sans-serif" font-size="18">katılır.</text>
+  <circle cx="568" cy="312" r="52" fill="#65C7FF" fill-opacity="0.18" stroke="#65C7FF" stroke-width="2" stroke-opacity="0.8"/>
+  <circle cx="596" cy="522" r="96" fill="#F7B56B" fill-opacity="0.18" stroke="#F7B56B" stroke-width="2" stroke-opacity="0.85"/>
+  <circle cx="755" cy="392" r="72" fill="#7B8CFF" fill-opacity="0.14" stroke="#7B8CFF" stroke-width="2" stroke-opacity="0.85"/>
+  <circle cx="448" cy="448" r="84" fill="#5FF4D4" fill-opacity="0.12" stroke="#5FF4D4" stroke-width="2" stroke-opacity="0.85"/>
+  <rect x="132" y="588" width="944" height="68" rx="22" fill="white" fill-opacity="0.05" stroke="white" stroke-opacity="0.08"/>
+  <text x="164" y="630" fill="#EEF6FF" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">Yakın konumdaki araçlar sahne üzerinde daha güçlü temsil edilir; uzak nesneler ise daha düşük ağırlık alır.</text>
+</svg>
